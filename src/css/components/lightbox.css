@@ -15,8 +15,25 @@ img[data-full-img] {
   background: transparent;
 }
 
+#lightbox[open] {
+  animation: lightbox-open 600ms ease-out;
+}
+
+@keyframes lightbox-open {
+  from {
+    transform: scale(0.1);
+  }
+}
+
 dialog#lightbox::backdrop {
   background-color: rgb(0 0 0 / 80%);
+  animation: lightbox-backdrop 3s;
+}
+
+@keyframes lightbox-backdrop {
+  from {
+    opacity: 0;
+  }
 }
 
 #lightbox img {
